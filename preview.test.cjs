@@ -29,13 +29,35 @@ test('O indicador limita o preenchimento e trata metas zeradas', () => {
     assert.match(ctx.renderGauge(5,0,'Meta','blue'), /--fill:0%/);
     assert.match(ctx.renderGauge(120,100,'Meta','blue'), /--fill:100%/);
 });
-test('A teia monta as curvas e os pontos de luz', () => {
+
+test('A teia move curvas, varia as cores e respeita movimento reduzido', () => {
     const element = () => ({
-        children:[], style:{setProperty(){}}, classList:{add(){}},
-        setAttribute(){}, cloneNode:element, append(child){this.children.push(child);}
+        children:[], style:{setProperty(){}}, attrs:{},
+        setAttribute(key,value){this.attrs[key]=value;},
+        replaceChildren(){this.children=[];}, append(child){this.children.push(child);}
     });
-    const svg = element();
-    run('shared/web.js',vm.createContext({$:()=>svg,document:{createElementNS:element}}));
+    const svg = element(), reduced = {matches:false, addEventListener(name,fn){this.change=fn;}};
+    let next, button;
+    const document = {
+        documentElement:{dataset:{theme:'dark'}}, addEventListener(){},
+        getElementById(id) {
+            if (id==='waves') return svg;
+            if (id==='hint56') return {after(b){button=b;}};
+            if (id==='waveChoice') return button;
+        },
+        createElementNS:element, createElement:element
+    };
+    run('shared/web.js',vm.createContext({document,matchMedia:()=>reduced,
+        requestAnimationFrame(fn){next=fn;return 1;},cancelAnimationFrame(){next=null;}}));
     assert.equal(svg.children.length,52);
     assert.equal(svg.children.filter(g=>g.children.length===2).length,6);
+    const group=svg.children[2], [strand,spark]=group.children;
+    const original=[strand.attrs.d,group.attrs.stroke,spark.attrs['stroke-dashoffset']];
+    for (let i=0;i<60;i++) next(i*34);
+    [strand.attrs.d,group.attrs.stroke,spark.attrs['stroke-dashoffset']].forEach((v,i)=>assert.notEqual(v,original[i]));
+    reduced.matches=true;
+    reduced.change();
+    assert.equal(next,null);
+    button.onclick();
+    assert.equal(typeof next,'function');
 });
