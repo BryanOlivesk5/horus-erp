@@ -1,0 +1,106 @@
+#handoffNote{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:12px;margin:14px 0}
+#handoffNote .handover{margin:0;min-height:76px;gap:12px;border-radius:17px;padding:14px 18px;box-shadow:none}
+#handoffNote strong{font-size:17px}
+#tasksButtonW{background:linear-gradient(115deg,#183c67,#102b4f);border:1px solid #70a7eb55;color:#fff}
+#tasksButtonW b{margin-left:auto;color:#cae7ff;border-radius:12px;padding:9px 12px;background:#73bbff20}
+#tasksButtonW[data-complete=true] b{color:#7ef0ca;background:#17ba861f}
+[data-theme=light] #tasksButtonW{background:#eff7ff;color:#153c63}
+[data-theme=light] #tasksButtonW :is(b,svg,.shiftStatus){color:#125599}
+#tasksW label{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 15px;text-align:left;background:#468cf116;border-radius:14px;margin:10px 0;cursor:pointer}
+#tasksW input{width:24px;height:24px;min-height:0;margin:0;accent-color:#237be0;flex:none}
+#cards .workCard{display:flex;flex-direction:column;min-width:0}
+#cards .workCard .machineHeading h2{font-size:clamp(18px,1.6vw,23px)}
+#cards .workCard .partName{font-size:19px;font-weight:550}
+#cards .workCard progress{height:10px;border-radius:10px}
+#cards .workCard .totals{margin-bottom:12px}
+#cards .workCard .workActions{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:6px}
+#cards .workCard .workActions[hidden]{display:none}
+#cards .workActions button,#fields .counter button,#fields .counter input,#operation #confirm,#operation #cancel{min-height:54px;font-weight:600;border-radius:14px;touch-action:manipulation}
+#cards .workActions button{font-size:16px}
+#cards .workActions [data-action=count]{background:linear-gradient(115deg,#0c59c2,#126ed5);color:white;box-shadow:0 5px 15px #005ee41e}
+#cards .workCard .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;padding-top:12px;gap:4px}
+#cards .workCard .links button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:1.15;min-height:65px;white-space:normal;padding:6px 0;border-radius:12px}
+#cards .links button svg{width:20px;height:20px}
+#cards .workCard .links button[data-action=help]{background:#468cf116}
+#cards .workCard .finish{margin-top:10px;min-height:46px}
+.nextW{display:grid;gap:4px;background:#378cf31a;border-left:3px solid #2e94ff;border-radius:6px 12px 12px 6px;padding:12px;margin-top:14px;font-size:15px;text-align:left}
+.nextW small{font-size:13px}
+#quickW{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#quickW button{min-height:46px;margin:0;padding:6px 2px;font-size:16px;border:1px solid #79aff85c;border-radius:12px;touch-action:manipulation}
+#quickW button:disabled{opacity:.4}
+#fields #previewCount{padding:14px;background:#408fff20;border-radius:14px;margin:12px 0;font-size:16px;text-align:center}
+#fields .counter input{font-size:23px}
+#fields .counter button{min-width:54px}
+#attachmentW{padding:10px 14px;background:#5099ea14;border-radius:14px;margin:10px 0}
+#attachmentW input{font-size:14px;padding:8px 0;max-width:100%;border:none}
+#thumbW{width:100%;max-height:170px;object-fit:contain}
+#attachmentW:has([hidden]) button{display:none}
+#photoViewW{width:min(94vw,900px);max-height:94dvh}
+#photoViewW img{display:block;width:100%;max-height:72dvh;object-fit:contain}
+#photoViewW button{display:block;margin:0 0 12px auto;width:auto}
+@media(max-width:940px){
+ #handoffNote .handover{padding:12px;gap:9px}
+ #handoffNote strong{font-size:15px}
+ #handoffNote .handoverAction{font-size:13px;padding:9px}
+}
+@media(max-width:700px){
+ #handoffNote{grid-template-columns:1fr;gap:8px;margin:6px 0}
+ #handoffNote .handover{min-height:56px;padding:10px 14px}
+ #handoffNote .handover svg{width:23px}
+ #handoffNote .shiftStatus{font-size:12px}
+ #panel:not(.manager) #tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ #panel:not(.manager) #tools button{min-height:58px;white-space:normal;overflow-wrap:anywhere;padding:4px 1px}
+ #cards .workActions button{font-size:14px}
+ #cards .workCard .links button{font-size:12px}
+ #quickW{gap:5px}
+ #quickW button{font-size:14px}
+ #fields .counter input{min-width:0}
+}
+
+#cards .workCard .tag.goalW{background:#146a52;color:white}
+#cards .workCard .limit{min-height:54px}
+
+/* Hórus 0.54 */
+#audit.fold54 #railH{display:none}
+#audit.fold54{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+#audit .gHead{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#audit .gHead h1{flex:1;min-width:10em}
+#audit #menu54,#audit #filtersG :is(input,select,button),#audit #navG button{min-height:44px;border-radius:12px}
+#audit .metricsG article{border-radius:16px;border-top:3px solid var(--accent);font-weight:500}
+#audit .metricsG article:nth-child(1),#audit .metricsG article:last-child{border-top-color:var(--run)}
+#audit .metricsG article:nth-child(even){border-top-color:var(--hold)}
+#audit .metricsG strong,#cards .partProgress{font-variant-numeric:tabular-nums}
+#audit .barsG button.bar54{display:grid;grid-template-columns:7em minmax(28px,1fr) 2em 3em;gap:8px;align-items:center;width:100%;min-height:44px;padding:6px;text-align:left;color:inherit;background:transparent;border:1px solid transparent;box-shadow:none;font-size:13px}
+#audit .barsG .bar54:is(:hover,[aria-pressed=true]){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#cards .guide54{font-size:15px;line-height:1.45;text-align:left;border-left:3px solid #4096ee;padding:8px 12px;background:#4598e510;margin:10px 0}
+#cards .held .guide54{border-color:#d69422}
+#cards .workCard button,#sheet button{min-height:44px}
+#cards .workActions [data-action=count]{font-weight:700}
+body :is(button,input,select,textarea):focus-visible{outline:3px solid #398bef;outline-offset:3px}
+@media(max-width:760px){
+ #audit .gHead{order:-2}
+ #audit #railH{margin-block:10px}
+ #audit #bodyG{min-width:0;overflow-x:auto}
+ #audit .metricsG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #audit .metricsG article:last-child{grid-column:1/-1}
+ #audit .plotsG{grid-template-columns:1fr}
+ #audit .barsG button.bar54{gap:3px;font-size:12px;padding:3px}
+ #cards .workActions{flex-wrap:wrap}
+ #cards .workActions button{min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+#cards .estimate55{margin-top:12px;padding:12px 14px;background:#071d36aa;border:1px solid #7da6d447;border-radius:14px;text-align:left;font-variant-numeric:tabular-nums;color:#d6e6ff}
+#cards .estimate55>div{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+#cards .estimate55 span{font-size:14px;line-height:1.3}
+#cards .estimate55 span+span{border-left:1px solid #829abb66;padding-left:14px}
+#cards .estimate55 b{display:block;font-size:26px;color:#56e2be}
+#cards .estimate55 span+span b{color:#82c4ff}
+#cards .estimate55 progress{display:block;width:100%;height:5px;margin:8px 0;accent-color:#479bf0}
+#cards .estimate55 progress::-webkit-progress-value{background:#479bf0}
+#cards .estimate55 small{display:block;font-size:14px;line-height:1.45}
+#cards .estimate55 small:last-child{font-size:13px;opacity:.9}
+[data-theme=light] #cards .estimate55{background:#e9f3ff;color:#17456e}
+[data-theme=light] #cards .estimate55 b{color:#036855}
+[data-theme=light] #cards .estimate55 span+span b{color:#075bab}
+#audit .compare55{color:var(--accent);margin-top:8px;font-size:13px;white-space:normal}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" fill="none">
+<title>Olho de Hórus</title>
+<g stroke="#087BFA" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="7" d="M6 30C36 29 52 7 82 7Q110 7 129 26"/>
+<path stroke-width="7" d="M6 47C32 47 55 26 81 26C101 26 116 35 127 46C110 57 94 62 75 62C48 62 27 47 6 47Z"/>
+<path stroke-width="6" d="M125 45H137L148 34H160M113 54H160"/>
+<circle cx="167" cy="34" r="6.5" stroke-width="5"/>
+<circle cx="167" cy="54" r="6.5" stroke-width="5"/>
+<path stroke-width="6.5" d="M84 62C68 81 48 101 27 101C5 101 3 74 20 74C30 74 33 84 26 88"/>
+</g>
+<path fill="#087BFA" d="M93 59L104 55Q98 70 107 81L94 106Z"/>
+<circle cx="79" cy="43" r="14.5" fill="#087BFA"/>
+<circle cx="79" cy="43" r="7" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.4"/>
+</svg>

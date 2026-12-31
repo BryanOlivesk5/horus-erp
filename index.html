@@ -1,0 +1,38 @@
+<!doctype html>
+<html data-portfolio="true" lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="Horus-simbolo.svg"><title>Hórus | Terminal de produção</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="styles/outfit.css">
+<link rel="stylesheet" href="styles/appearance.css">
+<link rel="stylesheet" href="gestao.css"><link rel="stylesheet" href="floor.css"><link rel="stylesheet" href="turno.css"><link rel="stylesheet" href="studio.css"><body data-mode="login" class="opening">
+
+<svg id="waves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+<header><div class="station"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Terminal 01<span class="localMode"><i></i>Modo demonstração</span></div>
+<div class="clock"><span id="date"></span><time id="time"></time><button id="gear" class="alt" aria-label="Alternar tema"><svg viewBox="0 0 24 24"><path d="M10 2h4l.6 2.6 2 .9 2.4-1.2 2.2 3.5-2 2.1v4.2l2 2.1-2.2 3.5-2.4-1.2-2 .9L14 22h-4l-.6-2.6-2-.9L5 19.7l-2.2-3.5 2-2.1V9.9l-2-2.1L5 4.3l2.4 1.2 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>Tema</span></button></div></header>
+<div id="idleNotice" role="status" hidden></div><main><div id="welcome"><div class="hello" data-verbatim>
+<h1 class="wordmark"><span class="eyeMark"><img src="Horus-simbolo.svg" alt=""></span><span class="name">Hórus</span><span class="erp">ERP</span></h1>
+<div id="entry56" data-verbatim>
+ <div class="demo56"><small>PRÉVIA LOCAL</small>
+ <div class="roles56">
+ <button data-profile="operador"><span>Operador ↗</span><small>Registra a produção</small></button>
+ <button data-profile="gestor"><span>Gestor ↗</span><small>Monitora metas e máquinas</small></button>
+ </div><div id="hint56" role="status">Escolha um perfil para ver um exemplo.</div></div>
+
+</div></div><aside id="notices" data-verbatim><svg class="horn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l11-5v16L8 15H3zM8 9v6m-4 0 2 6h4l-2-6m14-5v4"/></svg><div class="story"><small id="noticeLabel"></small><div id="news"></div></div><div class="newsNav"><div id="dots"></div><div class="controls"><button class="alt" id="prev">‹</button><button class="alt" id="pauseNews">Ⅱ</button><button class="alt" id="next">›</button></div></div><div id="newsTime"></div></aside></div></main>
+<dialog id="sample" aria-labelledby="profileTitle">
+<form method="dialog"><button class="alt" aria-label="Fechar">×</button></form>
+<h2 id="profileTitle"></h2><p id="example"></p><div id="gauge"></div>
+<button id="pdf" class="primary">Gerar PDF de exemplo</button>
+<p><a href="https://horus-erp-bo.onrender.com/" target="_blank" rel="noopener">Abrir a demonstração completa ↗</a></p>
+</dialog>
+<script src="shared/theme.js"></script>
+<script src="shared/motion.js"></script>
+<script src="shared/clock.js"></script>
+<script src="shared/web.js"></script>
+<script src="shared/notices.js"></script>
+<script src="manager/export.js"></script>
+<script src="manager/gauge.js"></script>
+<script src="preview.js"></script>
+</body></html>

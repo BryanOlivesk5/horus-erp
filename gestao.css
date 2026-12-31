@@ -1,0 +1,79 @@
+#panel.manager{width:min(1240px,94%);padding-bottom:48px}
+#audit{--edge:rgba(133,180,235,.22);--surface:rgba(14,32,55,.91);--hint:#a5bdd8;--accent:#77c5ff;--run:#57e2bc;--hold:#ffca6c;color:#eff6ff;text-align:left;font-size:14px;line-height:1.5}
+[data-theme=light] #audit{--surface:rgba(255,255,255,.93);--hint:#476282;--accent:#055eaf;--edge:#bcd0e5;--hold:#995300;--run:#00735b;color:#102540}
+#audit .gHead,#audit .gFlex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#audit .gFlex{justify-content:flex-start;margin:18px 0;gap:8px}
+#audit #navG{border-bottom:1px solid var(--edge);padding-bottom:14px}
+#audit h1{font-size:clamp(24px,3vw,34px);margin:14px 0 0;letter-spacing:-1px;color:inherit}
+#audit h3{font-size:19px;margin:24px 0 14px}
+#audit button,#audit input,#audit select,#audit article{background:var(--surface);border:1px solid var(--edge);color:inherit;font:inherit;border-radius:12px;box-shadow:none;width:auto;height:auto;min-height:42px;padding:10px 16px;margin:0;letter-spacing:normal}
+#audit input{min-width:0;flex:1 1 205px}
+#audit button:hover,#audit button:focus-visible{border-color:var(--accent)}
+#audit button[aria-pressed=true],#audit [data-send]{background:#1861bf;color:white;border-color:#428feb}
+#audit .metricsG,#audit .gridG{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#audit .gridG{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#audit article,#audit button.cellG{display:block;text-align:left;line-height:1.55;padding:18px;border-radius:18px;margin:0 0 8px;overflow-wrap:anywhere}
+#audit .metricsG article{margin:0;color:var(--hint)}
+#audit .metricsG strong,#audit .cellG strong{display:block;color:var(--accent);font-size:22px;margin-top:6px;font-weight:650}
+#audit .metricsG article:nth-child(2) strong{color:var(--hold)}
+#audit .metricsG article:first-child strong,#liveG{color:var(--run)}
+#audit .cellG{--tone:var(--accent);font-size:13px}
+#audit .cellG[data-status=Parada]{--tone:var(--hold)}
+#audit .cellG[data-status=Produção]{--tone:var(--run)}
+#audit .cellG[data-status=Livre]{--tone:var(--hint)}
+#audit .cellG strong{color:inherit;font-size:19px}
+#audit b,#audit .reasonG{color:var(--tone)}
+#audit small,#audit p{color:var(--hint);font:inherit;white-space:pre-line;margin:8px 0;letter-spacing:0}
+#audit small{font-size:12px}
+#audit progress{width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;accent-color:var(--tone)}
+#audit progress::-webkit-progress-bar{background:var(--edge)}
+#audit progress::-webkit-progress-value{background:var(--tone);border-radius:8px}
+#audit .reasonG{margin-top:14px;border-top:1px solid var(--edge);padding-top:10px}
+#audit [hidden]{display:none!important}
+#warning:not(:empty){position:fixed;bottom:12px;left:5%;width:90%;background:#753713;color:white;padding:12px;z-index:50}
+@media(max-width:800px){#audit .metricsG{grid-template-columns:repeat(2,minmax(0,1fr))}#audit .metricsG article:nth-child(3){grid-column:span 2}#audit .gFlex>*{flex:auto}#audit .gFlex button{padding:9px}}
+
+#audit .plotsG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:14px 0}
+#audit .plotsG article{padding:20px;margin:0}
+.plotsG h4{font-size:17px;margin:0 0 16px}
+.segmentsG{display:flex;height:18px;overflow:hidden;border-radius:10px;margin:24px 0 18px}
+.legendG{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.legendG span{display:flex;align-items:center;gap:7px}
+.legendG strong{margin-left:auto}
+.legendG i{width:10px;height:10px;border-radius:50%}
+.ringsG{display:flex;align-items:center;justify-content:space-evenly;gap:12px;flex-wrap:wrap;font-size:14px;line-height:1.6}
+.ringG{position:relative;display:grid;align-content:center;text-align:center;width:104px;height:104px;line-height:1.25}
+.ringG:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--ink) var(--fill),#849fc532 0);mask:radial-gradient(closest-side,transparent 80%,black 82%)}
+.ringG strong{font-size:21px}
+#audit .ringG small,.ringG small{margin:0;font-size:12px}
+#machineReport{text-align:left;line-height:1.5;margin:14px auto 22px;font-size:16px}
+#machineReport h3{font-size:18px;margin:18px 0}
+.machineTop{padding:12px 15px;background:#528cf51c;border-radius:12px}
+.factsG{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.factsG div{border-top:1px solid #849fc547;padding-top:10px}
+.factsG dt,#machineReport small{font-size:14px;opacity:.82}
+.factsG dd{margin:3px 0;font-weight:600}
+#audit [data-publish]{background:#185fbd;color:white}
+#news,#audit article{overflow-wrap:anywhere;white-space:pre-line}
+#notices .story{min-width:0}
+@media(max-width:460px){.legendG{grid-template-columns:1fr}.ringG{width:94px;height:94px}.ringsG{gap:6px}.ringsG>div:last-child{text-align:center}}
+html{scrollbar-gutter:stable}
+body button:active{scale:1!important;transform:none!important}
+#audit button{transition:background-color .16s,border-color .16s;filter:none;font-variant-numeric:tabular-nums}
+#audit button.cellG{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+#audit .cellG .reasonG{min-height:40px;margin-bottom:10px}
+#audit .moreG{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:14px;border-radius:12px;padding:9px 12px;color:#fff;font-weight:600;background:linear-gradient(110deg,#1555af,#126cc2);border:1px solid #70baff55}
+#audit button:is(:hover,:focus-visible) .moreG{background:#1457aa}
+#audit .moreG span{font-size:20px;line-height:1}
+#audit .plotsG h4{margin-bottom:5px}
+#audit .plotsG .subG{margin:0 0 12px}
+.barsG>div{display:grid;grid-template-columns:102px 1fr 28px 42px;align-items:center;gap:6px;min-height:30px;font-variant-numeric:tabular-nums}
+.barsG strong,.barsG small{text-align:right}
+#audit .barsG small{margin:0;font-size:13px}
+.trackG,.trackG i{height:12px;border-radius:12px;display:block}
+.trackG{background:#829cbd30;overflow:hidden}
+.trackG i{transition:width .3s}
+#audit .plotsG .ringsG{margin-top:32px}
+#audit #pdfG{background:#175bb2;color:white}
+#audit #pdfG:disabled{opacity:.5}
+@media(max-width:420px){#audit .plotsG article{padding:12px}.barsG>div{grid-template-columns:88px 1fr 20px 38px;font-size:13px;gap:3px}}
