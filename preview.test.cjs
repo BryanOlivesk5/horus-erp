@@ -30,16 +30,16 @@ test('O indicador limita o preenchimento e trata metas zeradas', () => {
     assert.match(ctx.renderGauge(120,100,'Meta','blue'), /--fill:100%/);
 });
 
-test('A teia move curvas, varia as cores e respeita movimento reduzido', () => {
+test('A teia move curvas, varia as cores e inicia sem botão mesmo com movimento reduzido', () => {
     const element = () => ({
         children:[], style:{setProperty(){}}, attrs:{},
         setAttribute(key,value){this.attrs[key]=value;},
         replaceChildren(){this.children=[];}, append(child){this.children.push(child);}
     });
-    const svg = element(), reduced = {matches:false, addEventListener(name,fn){this.change=fn;}};
-    let next, button;
+    const svg = element(), reduced = {matches:true, addEventListener(name,fn){this.change=fn;}};
+    let next, button, visibility;
     const document = {
-        documentElement:{dataset:{theme:'dark'}}, addEventListener(){},
+        documentElement:{dataset:{theme:'dark'}}, addEventListener(name,fn){if(name==='visibilitychange') visibility=fn;},
         getElementById(id) {
             if (id==='waves') return svg;
             if (id==='hint56') return {after(b){button=b;}};
@@ -55,9 +55,11 @@ test('A teia move curvas, varia as cores e respeita movimento reduzido', () => {
     const original=[strand.attrs.d,group.attrs.stroke,spark.attrs['stroke-dashoffset']];
     for (let i=0;i<60;i++) next(i*34);
     [strand.attrs.d,group.attrs.stroke,spark.attrs['stroke-dashoffset']].forEach((v,i)=>assert.notEqual(v,original[i]));
-    reduced.matches=true;
-    reduced.change();
+    assert.equal(button,undefined);
+    document.hidden=true;
+    visibility();
     assert.equal(next,null);
-    button.onclick();
+    document.hidden=false;
+    visibility();
     assert.equal(typeof next,'function');
 });

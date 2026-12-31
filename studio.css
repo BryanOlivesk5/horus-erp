@@ -138,7 +138,7 @@ html[data-theme] #entry56 .roles56 button[data-profile] :is(small,span){color:wh
 #audit .cellG .down58{display:block;margin-top:5px;color:var(--hint);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
 #audit .cellG .down58.active58{color:var(--hold);font-weight:650}
 
-#entry56 #motionChoice{display:block;margin:4px auto;padding:7px 12px;min-height:32px;border:1px solid currentColor;border-radius:16px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+
 @media(prefers-reduced-motion:no-preference){
  @supports not (d:path("M0 0 L1 1")){
    #waves g{animation:webColor 9s ease-in-out var(--phase) infinite alternate,webFloat 8s ease-in-out var(--phase) infinite alternate}

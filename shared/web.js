@@ -47,40 +47,19 @@
     }
     function tickWeb(now) {
         if (now - last >= 32) {
-            if (Number.isFinite(last)) elapsed += Math.min(100, now - last);
+            if (Number.isFinite(last)) elapsed += Math.min(100, now - last) * (reduced.matches ? .65 : 1);
             last = now;
             draw(elapsed / 1000);
         }
         frame = requestAnimationFrame(tickWeb);
     }
-    let override = false;
-    try { override = localStorage.getItem('horus.motion') === 'on'; } catch {}
+    // A teia inicia com a página e só interrompe os quadros fora de vista.
     function syncMotion() {
         cancelAnimationFrame(frame);
         last = -Infinity;
-        const running = !reduced.matches || override;
         draw(elapsed / 1000);
-        if (running && !document.hidden) frame = requestAnimationFrame(tickWeb);
-        if (document.getElementById('motionChoice')) return;
-        let button = document.getElementById('waveChoice');
-        if (!button && reduced.matches) {
-            button = document.createElement('button');
-            button.id = 'waveChoice';
-            button.type = 'button';
-            button.style.cssText = 'font:inherit;font-size:13px;color:inherit;border:1px solid currentColor;border-radius:18px;background:transparent;padding:7px 12px;margin:auto';
-            document.getElementById('hint56')?.after(button);
-            button.onclick = () => {
-                override = !override;
-                try { localStorage.setItem('horus.motion',override ? 'on' : 'off'); } catch {}
-                syncMotion();
-            };
-        }
-        if (button) {
-            button.hidden = !reduced.matches;
-            button.textContent = running ? 'Pausar teia' : 'Animar teia';
-        }
+        if (!document.hidden) frame = requestAnimationFrame(tickWeb);
     }
     document.addEventListener('visibilitychange', syncMotion);
-    reduced.addEventListener?.('change', syncMotion);
     syncMotion();
 })(document.getElementById('waves'));
