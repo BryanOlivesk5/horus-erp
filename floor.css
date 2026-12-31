@@ -73,3 +73,6 @@
  #audit .pulseH{padding:18px}
 }
 #audit #navG button{justify-content:flex-start}
+
+/* A grade de gestão não deve reservar uma linha no terminal do operador. */
+#panel:not(.manager) > #audit[hidden] { display: none !important; }

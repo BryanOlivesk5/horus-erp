@@ -17,6 +17,10 @@ function setSectorDefault(text, restore = false) {
     return text;
 }
 async function copyAsset([name, expected]) {
+    if (name === 'floor.css') {
+        fs.copyFileSync(name, 'dist/' + name);
+        return;
+    }
     const response = await fetch(origin + name, {signal: AbortSignal.timeout(30000)});
     if (!response.ok) throw Error(name + ': ' + response.status);
     let bytes = Buffer.from(await response.arrayBuffer());
